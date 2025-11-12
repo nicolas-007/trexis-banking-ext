@@ -1,0 +1,8 @@
+<txb-login-security-shell [title]="'Log In'">
+  <txb-login-form
+    [loading]="isSubmitting"
+    [disabled]="isSubmitting"
+    (submitLogin)="onLogin($event)"
+    (forgotClick)="onForgotPassword()">
+  </txb-login-form>
+</txb-login-security-shell>

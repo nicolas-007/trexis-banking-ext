@@ -1,0 +1,19 @@
+<section>
+  <txb-account-summary-card
+    [availableBalance]="availableCurrency()"
+    [currentBalance]="currentCurrency()"
+    [loading]="loading()"
+  ></txb-account-summary-card>
+  <txb-tabbar-tabs
+    [tabs]="[
+      { id: 'transactions', label: 'Transactions', link: ['transactions'] },
+      { id: 'manage',       label: 'Manage',       link: ['manage'] },
+      { id: 'details',      label: 'Details',      link: ['details'] }
+    ]"
+  />
+  <div>
+    <router-outlet></router-outlet>
+  </div>
+  </section>
+
+

@@ -1,0 +1,1 @@
+export * from './txb-section-header.component';

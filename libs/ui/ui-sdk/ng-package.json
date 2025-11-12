@@ -1,0 +1,23 @@
+{
+  "$schema": "../../../node_modules/ng-packagr/ng-package.schema.json",
+  "dest": "../../../dist/libs/ui/ui-sdk",
+  "lib": {
+    "entryFile": "src/index.ts"
+  },
+  "assets": [
+    "src/styles.css",
+    "src/styles.generated.css",
+    "src/styles/txb-globals.css",
+    "src/styles/icons.css"
+  ],
+  "allowedNonPeerDependencies": [
+    "primeng",
+    "@primeng/themes",
+    "tailwindcss-primeui",
+    "tailwind-merge",
+    "primeicons",
+    "@trexis/business-accounts-transactions-sdk",
+    "@trexis/business-workspace-sdk",
+    "@trexis/domain-accounts-transactions-models"
+  ]
+}

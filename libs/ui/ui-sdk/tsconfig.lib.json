@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    // Keep workspace paths for features that depend on Business SDKs
+    "outDir": "../../dist/out-tsc/libs/ui-sdk",
+    "declaration": true,
+    "declarationMap": true,
+    "inlineSources": true,
+    "target": "ES2022",
+    "module": "ESNext",
+    "useDefineForClassFields": false
+  },
+  "angularCompilerOptions": { "compilationMode": "partial" },
+  "exclude": [
+    "**/*.spec.ts",
+    "**/*.test.ts",
+    "**/*.story.ts"
+  ]
+}

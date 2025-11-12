@@ -1,0 +1,61 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "node",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "es2015",
+    "module": "esnext",
+    "lib": ["es2020", "dom"],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "baseUrl": ".",
+    "typeRoots": ["./node_modules/@types", "./tools/types"],
+    "paths": {
+      "@trexis/tailwind-preset": ["libs/ui/tailwind-preset/src/index.ts"],
+      "@trexis/tenants-zifi-accounts-transactions-ui": [
+        "libs/ui/tenants/zifi/ui-accounts-transactions/src/index.ts"
+      ],
+      "@trexis/theme-system-config": [
+        "libs/ui/theme-system-config/src/index.ts"
+      ],
+      "@trexis/ui-dialog-sdk": ["libs/ui/ui-dialog-sdk/src/index.ts"],
+      "@trexis/ui-features-*": ["libs/ui/features/*/src/index.ts"],
+      "@trexis/ui-features-accounts-transactions-ui": [
+        "libs/ui/features/accounts-transactions-ui/src/index.ts"
+      ],
+      "@trexis/ui-features-header-ui": [
+        "libs/ui/features/header-ui/src/index.ts"
+      ],
+      "@trexis/ui-features-payments-ui": [
+        "libs/ui/features/payments-ui/src/index.ts"
+      ],
+      "@trexis/ui-features-sub-header-ui": [
+        "libs/ui/features/sub-header-ui/src/index.ts"
+      ],
+      "@trexis/ui-features-user-profile-ui": [
+        "libs/ui/features/user-profile-ui/src/index.ts"
+      ],
+      "@trexis/ui-features-workspaces-ui": [
+        "libs/ui/features/workspaces-ui/src/index.ts"
+      ],
+      "@trexis/ui-login-security": [
+        "libs/ui/features/login-security-ui/src/index.ts"
+      ],
+      "@trexis/ui-primeng-host": ["libs/ui/ui-primeng-host/src/index.ts"],
+      "@trexis/ui-sdk": ["libs/ui/ui-sdk/src/index.ts"],
+      "@trexis/ui-sdk-atoms/*": ["libs/ui/ui-sdk/src/atoms/*"],
+      "@trexis/ui-sdk-molecules/*": ["libs/ui/ui-sdk/src/molecules/*"],
+      "@trexis/ui-sdk-organisms/*": ["libs/ui/ui-sdk/src/organisms/*"],
+      "@trexis/ui-theme-trexis": ["libs/ui/ui-theme-trexis/src/index.ts"],
+      "@trexis/ui-theme-zifi": ["libs/ui/ui-theme-zifi/src/index.ts"],
+      "@trexis/ui-toast-sdk": ["libs/ui/ui-toast-sdk/src/index.ts"],
+      "@tenant/ui-sdk-tenant": ["libs/ui/ui-sdk-tenant/src/index.ts"]
+    }
+  },
+  "exclude": ["node_modules", "tmp"]
+}

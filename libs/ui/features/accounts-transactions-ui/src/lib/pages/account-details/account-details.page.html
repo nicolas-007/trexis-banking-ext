@@ -1,0 +1,76 @@
+<div class="flex-col items-start gap-5 p-4 max-w-full">
+  <!-- Loading skeleton -->
+  <div *ngIf="loading() && !account" class="space-y-4" aria-busy="true">
+    <!-- Section title skeleton -->
+    <div class="h-5 w-44 bg-surface-200 rounded animate-pulse"></div>
+
+    <!-- Account Details card skeleton -->
+    <div class="rounded shadow-[0px_2px_9px_0px_rgba(0,0,0,0.15)] overflow-hidden bg-surface-0 border border-gray-200">
+      <div class="h-10 bg-surface-0"></div>
+      <div class="px-3 py-3 flex items-center justify-between">
+        <div class="h-4 w-36 bg-surface-200 rounded animate-pulse"></div>
+        <div class="h-4 w-60 bg-surface-200 rounded animate-pulse"></div>
+      </div>
+      <div class="h-px bg-gray-200 mx-3.5"></div>
+      <div class="px-3 py-3 flex items-center justify-between">
+        <div class="h-4 w-36 bg-surface-200 rounded animate-pulse"></div>
+        <div class="h-4 w-32 bg-surface-200 rounded animate-pulse"></div>
+      </div>
+      <div class="h-px bg-gray-200 mx-3.5"></div>
+      <div class="px-3 py-3 flex items-center justify-between">
+        <div class="h-4 w-36 bg-surface-200 rounded animate-pulse"></div>
+        <div class="h-4 w-44 bg-surface-200 rounded animate-pulse"></div>
+      </div>
+      <div class="h-px bg-gray-200 mx-3.5"></div>
+      <div class="px-3 py-3 flex items-center justify-between">
+        <div class="h-4 w-36 bg-surface-200 rounded animate-pulse"></div>
+        <div class="h-4 w-40 bg-surface-200 rounded animate-pulse"></div>
+      </div>
+    </div>
+
+    <!-- Balance Info card skeleton -->
+    <div class="rounded shadow-[0px_2px_9px_0px_rgba(0,0,0,0.15)] overflow-hidden bg-surface-0 border border-gray-200">
+      <div class="h-10 bg-surface-0"></div>
+      <div class="px-3 py-3 flex items-center justify-between">
+        <div class="h-4 w-48 bg-surface-200 rounded animate-pulse"></div>
+        <div class="h-4 w-24 bg-surface-200 rounded animate-pulse"></div>
+      </div>
+      <div class="h-px bg-gray-200 mx-3.5"></div>
+      <div class="px-3 py-3 flex items-center justify-between">
+        <div class="h-4 w-56 bg-surface-200 rounded animate-pulse"></div>
+        <div class="h-4 w-20 bg-surface-200 rounded animate-pulse"></div>
+      </div>
+      <div class="h-px bg-gray-200 mx-3.5"></div>
+      <div class="px-3 py-3 flex items-center justify-between">
+        <div class="h-4 w-64 bg-surface-200 rounded animate-pulse"></div>
+        <div class="h-4 w-40 bg-surface-200 rounded animate-pulse"></div>
+      </div>
+      <div class="h-px bg-gray-200 mx-3.5"></div>
+      <div class="px-3 py-3 flex items-center justify-between">
+        <div class="h-4 w-44 bg-surface-200 rounded animate-pulse"></div>
+        <div class="h-4 w-28 bg-surface-200 rounded animate-pulse"></div>
+      </div>
+    </div>
+  </div>
+
+  <ng-container *ngIf="!loading() && account">
+    <txb-keyvalue-list
+      [header]="{ title: 'Account Details' }"
+      [rows]="detailsRows"
+      (edit)="onRowAction($event)">
+    </txb-keyvalue-list>
+
+    <txb-stats-card *ngIf="hasInterest()"
+      title="Interest"
+      [items]="interestItems">
+    </txb-stats-card>
+
+    <txb-stats-card
+      title="Balance Info"
+      [items]="balanceItems">
+    </txb-stats-card>
+    <div class="flex justify-end pr-2">
+      <a class="text-brand-600 font-medium" href="#" (click)="$event.preventDefault()">View Statements</a>
+    </div>
+  </ng-container>
+</div>

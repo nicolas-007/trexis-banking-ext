@@ -1,0 +1,12 @@
+/* UI-SDK styles will be included via project.json styles array */
+
+/* PrimeIcons used by the header icons */
+@import 'primeicons/primeicons.css';
+
+/* Optional: tiny helpers for the mobile dropdown animations */
+@layer utilities {
+  .animate-fadeinleft   { animation: tw-fadeinleft .18s ease-out forwards; }
+  .animate-fadeoutleft  { animation: tw-fadeoutleft .14s ease-in forwards; }
+  @keyframes tw-fadeinleft  { from {opacity:.0; transform: translateX(-8px)} to {opacity:1; transform:none} }
+  @keyframes tw-fadeoutleft { from {opacity:1} to {opacity:.0; transform: translateX(-8px)} }
+}

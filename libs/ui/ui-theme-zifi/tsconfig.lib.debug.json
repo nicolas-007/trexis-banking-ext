@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.lib.json",
+  "compilerOptions": {
+    "sourceMap": true,
+    "declarationMap": true,
+    "inlineSources": true,
+    "removeComments": false,
+    "stripInternal": false
+  }
+}
+
+

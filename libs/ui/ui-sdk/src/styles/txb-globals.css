@@ -1,0 +1,32 @@
+/* DO NOT define brand/surface/text tokens here; themes provide them.
+   Keep only structural globals (font family default, layout helpers, etc.) */
+
+:root, :host { font-family: var(--ds-font-family, Montserrat, system-ui, sans-serif); }
+body { margin: 0; }
+
+/* Optional dev-only fallback: apply only when html[data-brand="fallback"] is present */
+html[data-brand="fallback"] {
+  --ds-brand-50: #f0f5f6;
+  --ds-brand-500: #0A2E3C;
+  --ds-text-primary: #111827;
+  --ds-text-secondary: #6B7280;
+  --ds-text-inverse: #ffffff;
+  --ds-surface-0: #ffffff;
+  --ds-app-background: #F5F5F5;
+  --ds-gray-200: #E5E7EB;
+  --ds-font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --ds-radius-md: 12px;
+  --ds-radius-lg: 16px;
+  --ds-shadow-sm: 0 1px 2px rgba(0,0,0,.05);
+  --ds-shadow-md: 0 4px 10px rgba(0,0,0,.08);
+}
+
+/* Ensure CDK overlays sit above PrimeNG dialogs and app chrome */
+.cdk-overlay-container {
+  z-index: 11050 !important;
+}
+
+/* Optional: make sure the wrapper spans the viewport for proper backdrop */
+.cdk-global-overlay-wrapper {
+  inset: 0;
+}

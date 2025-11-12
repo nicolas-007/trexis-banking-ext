@@ -1,0 +1,24 @@
+{
+  "name": "@trexis/tailwind-preset",
+  "version": "0.0.1",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "peerDependencies": {
+    "tailwindcss": "^3.0.0"
+  },
+  "sideEffects": false,
+  "module": "fesm2022/trexis-tailwind-preset.mjs",
+  "typings": "index.d.ts",
+  "exports": {
+    "./package.json": {
+      "default": "./package.json"
+    },
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./fesm2022/trexis-tailwind-preset.mjs"
+    }
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  }
+}

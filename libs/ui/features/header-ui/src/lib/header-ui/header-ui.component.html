@@ -1,0 +1,38 @@
+<div class="w-full">
+  <!-- Closable PrimeNG banner (theme-aware; no .txb- classes) -->
+ <!-- <ui-alert-banner
+   *ngIf="isNotificationVisible()"
+   [severity]="'info'"
+   [text]="bannerText"
+   (closed)="isNotificationVisible.set(false)"
+   style="margin-bottom: .5rem;"
+ /> -->
+ <txb-topbar [showDefaultBrand]="false" [showDefaultActions]="false" class="w-full">
+   <div txbBrand class="flex items-center">
+     <txb-brand-logo variant="header" alt="Brand Logo"></txb-brand-logo>
+   </div>
+
+   <nav txbActions *ngIf="hasWorkspace()" class="inline-flex items-center gap-[15px]">
+     <div class="relative" #companyWrap>
+       <txb-company-pill
+         [label]="companyName()"
+         [open]="companyOpen()"
+         ariaLabel="Company selector"
+         (clicked)="onCompanyClick()"
+         (openChange)="companyOpen.set($event)">
+       </txb-company-pill>
+       <div class="absolute right-0 mt-2 z-50" [class.hidden]="!companyOpen()">
+         <txb-workspaces-ui (selectedChange)="onWorkspaceSelected($event)" />
+       </div>
+     </div>
+
+     <txb-icon-button ariaLabel="Inbox" [icon]="getThemeIcon('mail')" [dot]="true"></txb-icon-button>
+     <txb-icon-button ariaLabel="Notifications" [icon]="getThemeIcon('notifications')" [dot]="true" dotColorClass="bg-error-600"></txb-icon-button>
+     <txb-icon-button ariaLabel="User profile menu" [icon]="getThemeIcon('profile')" [menu]="true" [triggerClass]="'h-10 w-10 rounded-full hover:bg-surface-100 transition-colors'" [panelClass]="'w-72'">
+       <div txbMenu>
+         <txb-menu-list [items]="menuItems" (itemClick)="onHeaderMenuClick($event)"></txb-menu-list>
+       </div>
+     </txb-icon-button>
+   </nav>
+ </txb-topbar>
+</div>

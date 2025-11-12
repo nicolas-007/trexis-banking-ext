@@ -1,0 +1,8 @@
+<txb-login-security-shell [headerTemplate]="true" [showLogo]="false">
+  <txb-select-mfa-method-form
+    [mfaOptions]="mfaOptions"
+    [loading]="isSubmitting"
+    [disabled]="isSubmitting"
+    (submitMfaMethod)="onSelectMfaMethod($event)">
+  </txb-select-mfa-method-form>
+</txb-login-security-shell>

@@ -1,0 +1,88 @@
+{
+  "name": "login-security-tenant",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "app",
+  "sourceRoot": "apps/login-security-tenant/src",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@angular-architects/native-federation:build",
+      "options": {
+        "polyfills": []
+      },
+      "configurations": {
+        "production": {
+          "target": "login-security-tenant:esbuild:production"
+        },
+        "development": {
+          "target": "login-security-tenant:esbuild:development",
+          "dev": true
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "executor": "@angular-architects/native-federation:build",
+      "options": {
+        "target": "login-security-tenant:serve-original:development",
+        "rebuildDelay": 0,
+        "dev": true
+      }
+    },
+    "extract-i18n": {
+      "executor": "@angular-devkit/build-angular:extract-i18n",
+      "options": {
+        "buildTarget": "login-security-tenant:build"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": [
+        "{workspaceRoot}/coverage/{projectRoot}"
+      ],
+      "options": {
+        "jestConfig": "apps/login-security-tenant/jest.config.ts"
+      }
+    },
+    "serve-static": {
+      "executor": "@nx/web:file-server",
+      "options": {
+        "buildTarget": "login-security-tenant:build",
+        "port": 4200,
+        "staticFilePath": "dist/apps/login-security-tenant/browser",
+        "spa": true
+      }
+    },
+    "esbuild": {
+      "executor": "@angular-devkit/build-angular:application",
+      "options": {
+        "polyfills": [
+          "es-module-shims"
+        ]
+      },
+      "configurations": {
+        "production": {
+          "target": "login-security-tenant:esbuild:production"
+        },
+        "development": {
+          "target": "login-security-tenant:esbuild:development",
+          "dev": true
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve-original": {
+      "executor": "@angular-architects/native-federation:build",
+      "options": {
+        "target": "login-security-tenant:serve-original:development",
+        "rebuildDelay": 0,
+        "dev": true,
+        "port": 4208
+      }
+    }
+  }
+}

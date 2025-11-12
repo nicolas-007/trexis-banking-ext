@@ -1,0 +1,31 @@
+# syntax=docker/dockerfile:1
+
+# Stage 1: Build host app
+FROM node:18-alpine AS build
+WORKDIR /app
+COPY package.json package-lock.json ./
+# Use local Verdaccio for @trexis/* scoped packages from the host
+RUN npm config set registry 'http://localhost:4873' \
+ && npm config set '@trexis:registry' 'http://localhost:4873' \
+ && npm ci --legacy-peer-deps
+COPY . .
+ARG HOST_APP_NAME=small-business-banking
+RUN npx nx build ${HOST_APP_NAME} --configuration=docker
+
+# Stage 2: Runtime server
+FROM node:18-alpine AS runtime
+WORKDIR /srv
+
+ARG HOST_APP_NAME=small-business-banking
+COPY --from=build /app/dist/apps/${HOST_APP_NAME} ./dist/apps/${HOST_APP_NAME}
+COPY tools/docker/host-server.js ./server.js
+
+RUN npm init -y && npm i express http-proxy-middleware
+
+ENV PORT=8080 \
+    DIST_DIR=/srv/dist/apps/${HOST_APP_NAME}
+
+EXPOSE 8080
+CMD ["node", "server.js"]
+
+

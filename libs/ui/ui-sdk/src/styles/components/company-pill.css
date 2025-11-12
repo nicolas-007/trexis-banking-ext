@@ -1,0 +1,38 @@
+/* Company Pill - PrimeNG p-button with custom pill styling using Tailwind */
+
+.company-pill.p-button {
+  @apply inline-flex items-center gap-2.5 px-2.5 py-[7px] h-[29px];
+  @apply bg-gray-100 rounded-[23px] cursor-pointer;
+  @apply text-xs font-medium text-text-primary;
+  @apply transition-all duration-200;
+  border: none;
+  box-shadow: none;
+}
+
+.company-pill.p-button:hover {
+  background: color-mix(in srgb, var(--ds-gray-100) 80%, white);
+  border: none;
+  box-shadow: none;
+}
+
+.company-pill.p-button:focus {
+  @apply outline-none;
+  border: none;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ds-brand-500) 50%, transparent);
+}
+
+/* Reset PrimeNG default button styles that interfere */
+.company-pill.p-button .p-button-label {
+  @apply m-0 p-0 -mt-px;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.company-pill.p-button .p-button-icon {
+  @apply m-0 text-xs opacity-80 transition-transform duration-200;
+}
+
+/* Rotate icon when open */
+.company-pill.p-button[aria-expanded="true"] .p-button-icon {
+  @apply rotate-180;
+}

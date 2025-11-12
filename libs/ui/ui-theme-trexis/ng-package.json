@@ -1,0 +1,12 @@
+{
+  "$schema": "../../node_modules/ng-packagr/ng-package.schema.json",
+  "dest": "../../dist/libs/ui/ui-theme-trexis",
+  "lib": {
+    "entryFile": "src/index.ts"
+  },
+  "assets": [
+    "src/assets/**/*",
+    "README.md",
+    "LICENSE"
+  ]
+}

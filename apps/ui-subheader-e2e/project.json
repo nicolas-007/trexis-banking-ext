@@ -1,0 +1,9 @@
+{
+  "name": "ui-subheader-e2e",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/ui-subheader-e2e/src",
+  "implicitDependencies": ["ui-subheader"],
+  "// targets": "to see all targets run: nx show project ui-subheader-e2e --web",
+  "targets": {}
+}

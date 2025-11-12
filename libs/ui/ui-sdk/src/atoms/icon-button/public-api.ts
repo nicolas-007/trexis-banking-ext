@@ -1,0 +1,1 @@
+export { TxbIconButtonComponent } from './icon-button.component';

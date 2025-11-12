@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["libs/ui/ui-sdk/src/organisms/horizontal-stepper/txb-horizontal-stepper.component.ts"],
+  "sourcesContent": ["\n      /* Target the list item that PrimeNG renders for each step */\n      .p-stepper-item.txb-step-disabled {\n        pointer-events: none;\n        opacity: 0.5;\n      }\n\n      .p-step-header {\n        flex-direction: column;\n      }\n    "],
+  "mappings": ";AAEM,CAAA,cAAA,CAAA;AACE,kBAAA;AACA,WAAA;;AAGF,CAAA;AACE,kBAAA;;",
+  "names": []
+}

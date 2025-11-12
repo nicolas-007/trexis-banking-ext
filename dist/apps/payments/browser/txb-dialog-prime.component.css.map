@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["libs/ui/ui-sdk/src/organisms/dialog-prime/txb-dialog-prime.component.ts"],
+  "sourcesContent": ["\n      :host ::ng-deep .p-dialog .p-dialog-content {\n        /* Let consumers control padding via projected content */\n        padding: 0;\n      }\n    "],
+  "mappings": ";AACM,MAAA,UAAA,CAAA,SAAA,CAAA;AAEE,WAAA;;",
+  "names": []
+}

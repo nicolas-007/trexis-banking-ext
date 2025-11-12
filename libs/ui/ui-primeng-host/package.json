@@ -1,0 +1,17 @@
+{
+  "name": "@trexis/ui-primeng-host",
+  "version": "0.0.0",
+  "publishConfig": { "access": "public" },
+  "peerDependencies": {
+    "@angular/common": "^19.2.0",
+    "@angular/core": "^19.2.0",
+    "@trexis/ui-dialog-sdk": "0.0.0",
+    "@trexis/ui-toast-sdk": "0.0.0",
+    "primeng": "^19.0.0",
+    "rxjs": "^7.8.0"
+  },
+  "dependencies": { "tslib": "^2.5.0" },
+  "sideEffects": false
+}
+
+

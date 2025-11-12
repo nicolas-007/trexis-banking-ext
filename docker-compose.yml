@@ -1,0 +1,112 @@
+version: "3.9"
+
+services:
+  accounts-transactions:
+    build:
+      context: .
+      dockerfile: Dockerfile.remote
+      args:
+        REMOTE_APP_NAME: accounts-transactions
+        BASE_PATH: /remotes/accounts
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmjs.org/}
+        TREXIS_REGISTRY: ${TREXIS_REGISTRY:-https://registry.npmjs.org/}
+    environment:
+      - PORT=3001
+      - BASE_PATH=/remotes/accounts
+    ports:
+      - "3001:3001"
+
+  payments:
+    build:
+      context: .
+      dockerfile: Dockerfile.remote
+      args:
+        REMOTE_APP_NAME: payments
+        BASE_PATH: /remotes/payments
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmjs.org/}
+        TREXIS_REGISTRY: ${TREXIS_REGISTRY:-https://registry.npmjs.org/}
+    environment:
+      - PORT=3002
+      - BASE_PATH=/remotes/payments
+    ports:
+      - "3002:3002"
+
+  user-profile:
+    build:
+      context: .
+      dockerfile: Dockerfile.remote
+      args:
+        REMOTE_APP_NAME: user-profile
+        BASE_PATH: /remotes/user-profile
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmjs.org/}
+        TREXIS_REGISTRY: ${TREXIS_REGISTRY:-https://registry.npmjs.org/}
+    environment:
+      - PORT=3003
+      - BASE_PATH=/remotes/user-profile
+    ports:
+      - "3003:3003"
+
+  workspaces:
+    build:
+      context: .
+      dockerfile: Dockerfile.remote
+      args:
+        REMOTE_APP_NAME: workspaces
+        BASE_PATH: /remotes/workspaces
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmjs.org/}
+        TREXIS_REGISTRY: ${TREXIS_REGISTRY:-https://registry.npmjs.org/}
+    environment:
+      - PORT=3004
+      - BASE_PATH=/remotes/workspaces
+    ports:
+      - "3004:3004"
+
+  login-security:
+    build:
+      context: .
+      dockerfile: Dockerfile.remote
+      args:
+        REMOTE_APP_NAME: login-security
+        BASE_PATH: /remotes/login-security
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmjs.org/}
+        TREXIS_REGISTRY: ${TREXIS_REGISTRY:-https://registry.npmjs.org/}
+    environment:
+      - PORT=3005
+      - BASE_PATH=/remotes/login-security
+    ports:
+      - "3005:3005"
+
+  ui-header:
+    build:
+      context: .
+      dockerfile: Dockerfile.remote
+      args:
+        REMOTE_APP_NAME: ui-header
+        BASE_PATH: /remotes/header
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmjs.org/}
+        TREXIS_REGISTRY: ${TREXIS_REGISTRY:-https://registry.npmjs.org/}
+    environment:
+      - PORT=3006
+      - BASE_PATH=/remotes/header
+    ports:
+      - "3006:3006"
+
+  ui-sidebar:
+    build:
+      context: .
+      dockerfile: Dockerfile.remote
+      args:
+        REMOTE_APP_NAME: ui-sidebar
+        BASE_PATH: /remotes/sidebar
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmjs.org/}
+        TREXIS_REGISTRY: ${TREXIS_REGISTRY:-https://registry.npmjs.org/}
+    environment:
+      - PORT=3007
+      - BASE_PATH=/remotes/sidebar
+    ports:
+      - "3007:3007"
+
+networks:
+  default:
+    name: trexis-remotes
+

@@ -1,0 +1,163 @@
+<div class="px-3 sm:px-4 md:px-6 lg:px-8 py-4">
+  <!-- Loading skeleton -->
+  <div *ngIf="loading()" class="relative space-y-4" aria-busy="true">
+
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <!-- User Profile skeleton -->
+       <div class="flex flex-col">
+        <div class="flex flex-col bg-gray-50 p-3">
+          <!-- My Profile and count -->
+          <div class="flex justify-between pb-4 mb-4">
+            <p-skeleton width="5rem" height="1.25rem" />
+            <p-skeleton width="5rem" height="1.25rem" />
+          </div>
+
+          <!-- Icone, Username, Lastlogin -->
+          <div class="flex flex-row gap-3 relative items-center">
+            <p-skeleton width="3rem" height="3rem" />
+            <div class="flex flex-col w-full">
+              <p-skeleton width="12rem" height="3rem" />
+              <p-skeleton width="5rem" height="1.25rem" styleClass="my-2" />
+              <p-skeleton width="10rem" height="1.25rem" />
+            </div>
+            <!-- Edit button -->
+            <div class="absolute bottom-0 right-0 mt-auto">
+              <p-skeleton width="2rem" height="1.25rem" />
+            </div>
+          </div>
+        </div>
+        
+        <div class="w-full py-4">
+          <p-skeleton width="10rem" height="2rem" />
+        </div>
+       </div>
+
+       <!-- Company Profile skeleton -->
+       <div class="flex flex-col">
+        <div class="flex flex-col bg-gray-50 p-3 min-h-[160px]">
+          <!-- My Profile and count -->
+          <div class="flex justify-between pb-4 mb-4">
+            <p-skeleton width="5rem" height="1.25rem" />
+            <p-skeleton width="5rem" height="1.25rem" />
+          </div>
+
+          <!-- Icone, Username, Lastlogin -->
+          <div class="flex flex-row gap-3 relative items-center">
+            <p-skeleton width="3rem" height="3rem" />
+            <div class="flex flex-col w-full">
+              <p-skeleton width="12rem" height="3rem" />
+            </div>
+            <!-- Edit button -->
+            <div class="absolute bottom-0 right-0 mt-auto">
+              <p-skeleton width="2rem" height="1.25rem" />
+            </div>
+          </div>
+        </div>
+        
+        <div class="w-full py-4">
+          <p-skeleton width="10rem" height="2rem" />
+        </div>
+       </div>
+    </section>
+  </div>
+
+  <!-- Container -->
+  <div *ngIf="!loading()" class="space-y-4">
+    <!-- Profile Container -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <!-- Main Profile -->
+      <div class="">
+        <txb-header-profile
+          [title]="'MY PROFILE'"
+          [profileIndex]="1"
+          [profileTotal]="totalProfiles"
+          [name]="primaryProfile.fullName"
+          [username]="primaryProfile.username"
+          [lastLogin]="primaryProfile.lastLogin"
+          [avatarUrl]="themeUserAvatarIconUrl">
+            <button txb-profile-action class="text-xs font-medium text-brand-600 hover:underline" (click)="onEdit(0)">
+              Edit
+            </button>
+        </txb-header-profile>
+        <txb-button 
+          [label]="showButtonContent[0].text" 
+          [text]="true" 
+          [icon]="showButtonContent[0].icon" 
+          [iconPos]="'left'" 
+          [useTailwindSkin]="true" 
+          (clicked)="onToggleProfileDetails(0)">
+        </txb-button>
+        
+        <!-- Hidden profile -->
+        <ng-container *ngIf="showButtonContent[0].showContent">
+          <div class="px-3">
+            <txb-keyvalue-list
+              [header]="emailHeader"
+              [rows]="emailRows">
+            </txb-keyvalue-list>
+
+            <txb-keyvalue-list
+              [header]="phoneHeader"
+              [rows]="createPhoneRows(userProfile().contactPoints, 0)">
+            </txb-keyvalue-list>
+
+            <txb-keyvalue-list
+              [header]="securityHeader"
+              [rows]="securityRows">
+            </txb-keyvalue-list>
+            
+            <txb-keyvalue-list
+              [header]="addressHeader"
+              [rows]="createAddressRows(userProfile().addresses, 0)">
+            </txb-keyvalue-list>
+          </div>
+        </ng-container>
+        
+      </div>
+
+      <!-- Entity Profiles -->
+      <div class="">
+
+        <ng-container *ngFor="let entity of userProfile().entities; index as i;">
+          <txb-header-profile
+            [title]="'MY COMPANY'"
+            [profileIndex]="i + 2"
+            [profileTotal]="totalProfiles"
+            [name]="entity.name || ''"
+            [username]="''"
+            [lastLogin]="''"
+            [avatarUrl]="'/assets/trexis/icons/business-profile-avatar.svg'">
+            <button txb-profile-action class="text-xs font-medium text-brand-600 hover:underline ml-auto" (click)="onEdit(i+1)">
+              Edit
+            </button>
+          </txb-header-profile>
+          <txb-button 
+            [label]="showButtonContent[i+1].text" 
+            [text]="true" 
+            [icon]="showButtonContent[i+1].icon" 
+            [iconPos]="'left'" 
+            [useTailwindSkin]="true" 
+            (clicked)="onToggleProfileDetails(i+1)">
+          </txb-button>
+          
+          <!-- Hidden profile -->
+          <ng-container *ngIf="showButtonContent[i+1].showContent">
+            <div class="px-3">
+              <txb-keyvalue-list
+                [header]="phoneHeader"
+                [rows]="createPhoneRows(entity.contactPoints, i+1)">
+              </txb-keyvalue-list>
+              <txb-keyvalue-list
+                [header]="addressHeader"
+                [rows]="createAddressRows(entity.addresses, i+1)">
+              </txb-keyvalue-list>
+            </div>
+          </ng-container>
+          
+        </ng-container>
+
+      </div>
+    </section>
+    
+  </div>
+</div>

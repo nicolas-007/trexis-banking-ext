@@ -1,0 +1,481 @@
+{
+  "name": "ui-header",
+  "shared": [
+    {
+      "packageName": "@angular/core",
+      "outFileName": "_angular_core.97KNZOOcP--dev.js",
+      "requiredVersion": "auto",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "19.2.15"
+    },
+    {
+      "packageName": "@angular/core/primitives/signals",
+      "outFileName": "_angular_core_primitives_signals.VWoVEoSh6C-dev.js",
+      "requiredVersion": "auto",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "19.2.15"
+    },
+    {
+      "packageName": "@angular/core/primitives/di",
+      "outFileName": "_angular_core_primitives_di.gQpVsm79f4-dev.js",
+      "requiredVersion": "auto",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "19.2.15"
+    },
+    {
+      "packageName": "@angular/core/primitives/event-dispatch",
+      "outFileName": "_angular_core_primitives_event_dispatch.7ZTL5Oimua-dev.js",
+      "requiredVersion": "auto",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "19.2.15"
+    },
+    {
+      "packageName": "@angular/core/rxjs-interop",
+      "outFileName": "_angular_core_rxjs_interop.Hx1R0M08Tk-dev.js",
+      "requiredVersion": "auto",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "19.2.15"
+    },
+    {
+      "packageName": "@angular/common",
+      "outFileName": "_angular_common.JIgLdbqncF-dev.js",
+      "requiredVersion": "auto",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "19.2.15"
+    },
+    {
+      "packageName": "@angular/common/http",
+      "outFileName": "_angular_common_http.QjwReHdAqQ-dev.js",
+      "requiredVersion": "auto",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "19.2.15"
+    },
+    {
+      "packageName": "@angular/router",
+      "outFileName": "_angular_router.YvKB7zKK5F-dev.js",
+      "requiredVersion": "auto",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "19.2.15"
+    },
+    {
+      "packageName": "@angular/platform-browser",
+      "outFileName": "_angular_platform_browser.zU1C52s9YK-dev.js",
+      "requiredVersion": "auto",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "19.2.15"
+    },
+    {
+      "packageName": "@angular/platform-browser-dynamic",
+      "outFileName": "_angular_platform_browser_dynamic.Nn_j0NFQaB-dev.js",
+      "requiredVersion": "auto",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "19.2.15"
+    },
+    {
+      "packageName": "@angular/platform-browser/animations",
+      "outFileName": "_angular_platform_browser_animations.nTqdbBc6cx-dev.js",
+      "requiredVersion": "auto",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "19.2.15"
+    },
+    {
+      "packageName": "@angular/platform-browser/animations/async",
+      "outFileName": "_angular_platform_browser_animations_async.OGVngj3m1h-dev.js",
+      "requiredVersion": "auto",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "19.2.15"
+    },
+    {
+      "packageName": "@angular/forms",
+      "outFileName": "_angular_forms.BCjMWY-JsV-dev.js",
+      "requiredVersion": "auto",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "19.2.15"
+    },
+    {
+      "packageName": "@angular/cdk",
+      "outFileName": "_angular_cdk.Rce1MYF0t4-dev.js",
+      "requiredVersion": "auto",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "19.2.19"
+    },
+    {
+      "packageName": "@angular/animations",
+      "outFileName": "_angular_animations.AXd6TKS272-dev.js",
+      "requiredVersion": "auto",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "19.2.15"
+    },
+    {
+      "packageName": "rxjs",
+      "outFileName": "rxjs.QTvi0V_Hg1-dev.js",
+      "requiredVersion": "auto",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "7.8.2"
+    },
+    {
+      "packageName": "rxjs/operators",
+      "outFileName": "rxjs_operators.1gn4rbVLjx-dev.js",
+      "requiredVersion": "auto",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "7.8.2"
+    },
+    {
+      "packageName": "zone.js",
+      "outFileName": "zone_js.pSOEqdOv2F-dev.js",
+      "requiredVersion": "auto",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "0.15.1"
+    },
+    {
+      "packageName": "apollo-angular",
+      "outFileName": "apollo_angular.iMP4M-ZJdu-dev.js",
+      "requiredVersion": "auto",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "11.0.0"
+    },
+    {
+      "packageName": "apollo-angular/http",
+      "outFileName": "apollo_angular_http.H_-7zQFwEb-dev.js",
+      "requiredVersion": "auto",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "11.0.0"
+    },
+    {
+      "packageName": "graphql",
+      "outFileName": "graphql.x6L0U3Hy51-dev.js",
+      "requiredVersion": "auto",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "16.12.0"
+    },
+    {
+      "packageName": "primeng/api",
+      "outFileName": "primeng_api.o--qP0ecXP-dev.js",
+      "requiredVersion": "auto",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "19.0.8"
+    },
+    {
+      "packageName": "primeng/dynamicdialog",
+      "outFileName": "primeng_dynamicdialog.ZoKqz0Lg1Z-dev.js",
+      "requiredVersion": "auto",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "19.0.8"
+    },
+    {
+      "packageName": "@trexis/platform-identity-shared-sdk",
+      "outFileName": "_trexis_platform_identity_shared_sdk.Xeor7_RRST-dev.js",
+      "requiredVersion": "auto",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "1.0.0"
+    },
+    {
+      "packageName": "@trexis/platform-api-client-graphql-shared-sdk",
+      "outFileName": "_trexis_platform_api_client_graphql_shared_sdk.MDpZgEfDpi-dev.js",
+      "requiredVersion": "auto",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "1.0.0"
+    },
+    {
+      "packageName": "@trexis/business-accounts-transactions-sdk",
+      "outFileName": "_trexis_business_accounts_transactions_sdk.xXjTu8XlK8-dev.js",
+      "requiredVersion": "auto",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "1.0.0"
+    },
+    {
+      "packageName": "@trexis/business-workspace-sdk",
+      "outFileName": "_trexis_business_workspace_sdk.8QtCkd4AYy-dev.js",
+      "requiredVersion": "auto",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "1.0.0"
+    },
+    {
+      "packageName": "@trexis/domain-accounts-transactions-models",
+      "outFileName": "_trexis_domain_accounts_transactions_models.Xv7Mobez0w-dev.js",
+      "requiredVersion": "auto",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "1.0.0"
+    },
+    {
+      "packageName": "angular-auth-oidc-client",
+      "outFileName": "angular_auth_oidc_client.e0Gl_Pr3zj-dev.js",
+      "requiredVersion": "auto",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "19.0.2"
+    },
+    {
+      "packageName": "@trexis/domain-workspace-sdk",
+      "outFileName": "_trexis_domain_workspace_sdk.9M9y_OJ48V-dev.js",
+      "requiredVersion": "auto",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "1.0.0"
+    },
+    {
+      "packageName": "@trexis/platform-foundation-error-sdk",
+      "outFileName": "_trexis_platform_foundation_error_sdk.PJkQ3bFj-8-dev.js",
+      "requiredVersion": "auto",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "1.0.0"
+    },
+    {
+      "packageName": "@trexis/platform-foundation-entitlements-sdk",
+      "outFileName": "_trexis_platform_foundation_entitlements_sdk.pHtfmNAEDt-dev.js",
+      "requiredVersion": "auto",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "1.0.0"
+    },
+    {
+      "packageName": "@trexis/platform-foundation-feature-flags-sdk",
+      "outFileName": "_trexis_platform_foundation_feature_flags_sdk.nuPtVXA3s3-dev.js",
+      "requiredVersion": "auto",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "1.0.0"
+    },
+    {
+      "packageName": "@trexis/platform-foundation-mfa-sdk",
+      "outFileName": "_trexis_platform_foundation_mfa_sdk.f31CCF6qr7-dev.js",
+      "requiredVersion": "auto",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "0.0.0"
+    },
+    {
+      "packageName": "@trexis/business-payments-sdk",
+      "outFileName": "_trexis_business_payments_sdk.Hr_1LxuEUN-dev.js",
+      "requiredVersion": "auto",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "1.0.0"
+    },
+    {
+      "singleton": false,
+      "strictVersion": false,
+      "requiredVersion": "0.0.0",
+      "version": "0.0.0",
+      "packageName": "chunk-ALIADD4U.js",
+      "outFileName": "chunk-ALIADD4U.js"
+    },
+    {
+      "singleton": false,
+      "strictVersion": false,
+      "requiredVersion": "0.0.0",
+      "version": "0.0.0",
+      "packageName": "chunk-HXFYAJE6.js",
+      "outFileName": "chunk-HXFYAJE6.js"
+    },
+    {
+      "singleton": false,
+      "strictVersion": false,
+      "requiredVersion": "0.0.0",
+      "version": "0.0.0",
+      "packageName": "chunk-NHKYYK7W.js",
+      "outFileName": "chunk-NHKYYK7W.js"
+    },
+    {
+      "singleton": false,
+      "strictVersion": false,
+      "requiredVersion": "0.0.0",
+      "version": "0.0.0",
+      "packageName": "chunk-HINVVD3C.js",
+      "outFileName": "chunk-HINVVD3C.js"
+    },
+    {
+      "singleton": false,
+      "strictVersion": false,
+      "requiredVersion": "0.0.0",
+      "version": "0.0.0",
+      "packageName": "chunk-QNBTN3AL.js",
+      "outFileName": "chunk-QNBTN3AL.js"
+    },
+    {
+      "singleton": false,
+      "strictVersion": false,
+      "requiredVersion": "0.0.0",
+      "version": "0.0.0",
+      "packageName": "chunk-PNZKZA34.js",
+      "outFileName": "chunk-PNZKZA34.js"
+    },
+    {
+      "singleton": false,
+      "strictVersion": false,
+      "requiredVersion": "0.0.0",
+      "version": "0.0.0",
+      "packageName": "chunk-CWSGZCGD.js",
+      "outFileName": "chunk-CWSGZCGD.js"
+    },
+    {
+      "singleton": false,
+      "strictVersion": false,
+      "requiredVersion": "0.0.0",
+      "version": "0.0.0",
+      "packageName": "chunk-32ZBMA4U.js",
+      "outFileName": "chunk-32ZBMA4U.js"
+    },
+    {
+      "singleton": false,
+      "strictVersion": false,
+      "requiredVersion": "0.0.0",
+      "version": "0.0.0",
+      "packageName": "chunk-R7WDE6UC.js",
+      "outFileName": "chunk-R7WDE6UC.js"
+    },
+    {
+      "singleton": false,
+      "strictVersion": false,
+      "requiredVersion": "0.0.0",
+      "version": "0.0.0",
+      "packageName": "chunk-RO5VZG6P.js",
+      "outFileName": "chunk-RO5VZG6P.js"
+    },
+    {
+      "singleton": false,
+      "strictVersion": false,
+      "requiredVersion": "0.0.0",
+      "version": "0.0.0",
+      "packageName": "chunk-IXL2SUOM.js",
+      "outFileName": "chunk-IXL2SUOM.js"
+    },
+    {
+      "packageName": "@trexis/tailwind-preset",
+      "outFileName": "_trexis_tailwind_preset.js",
+      "requiredVersion": "",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "",
+      "dev": {
+        "entryPoint": "/Users/nicolassantos/Documents/Work/treXis/trexis-banking-web-mfes/libs/ui/tailwind-preset/src/index.ts"
+      }
+    },
+    {
+      "packageName": "@trexis/theme-system-config",
+      "outFileName": "_trexis_theme_system_config.js",
+      "requiredVersion": "",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "",
+      "dev": {
+        "entryPoint": "/Users/nicolassantos/Documents/Work/treXis/trexis-banking-web-mfes/libs/ui/theme-system-config/src/index.ts"
+      }
+    },
+    {
+      "packageName": "@trexis/ui-dialog-sdk",
+      "outFileName": "_trexis_ui_dialog_sdk.js",
+      "requiredVersion": "",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "",
+      "dev": {
+        "entryPoint": "/Users/nicolassantos/Documents/Work/treXis/trexis-banking-web-mfes/libs/ui/ui-dialog-sdk/src/index.ts"
+      }
+    },
+    {
+      "packageName": "@trexis/ui-login-security",
+      "outFileName": "_trexis_ui_login_security.js",
+      "requiredVersion": "",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "",
+      "dev": {
+        "entryPoint": "/Users/nicolassantos/Documents/Work/treXis/trexis-banking-web-mfes/libs/ui/features/login-security-ui/src/index.ts"
+      }
+    },
+    {
+      "packageName": "@trexis/ui-primeng-host",
+      "outFileName": "_trexis_ui_primeng_host.js",
+      "requiredVersion": "",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "",
+      "dev": {
+        "entryPoint": "/Users/nicolassantos/Documents/Work/treXis/trexis-banking-web-mfes/libs/ui/ui-primeng-host/src/index.ts"
+      }
+    },
+    {
+      "packageName": "@trexis/ui-sdk",
+      "outFileName": "_trexis_ui_sdk.js",
+      "requiredVersion": "",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "",
+      "dev": {
+        "entryPoint": "/Users/nicolassantos/Documents/Work/treXis/trexis-banking-web-mfes/libs/ui/ui-sdk/src/index.ts"
+      }
+    },
+    {
+      "packageName": "@trexis/ui-theme-trexis",
+      "outFileName": "_trexis_ui_theme_trexis.js",
+      "requiredVersion": "",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "",
+      "dev": {
+        "entryPoint": "/Users/nicolassantos/Documents/Work/treXis/trexis-banking-web-mfes/libs/ui/ui-theme-trexis/src/index.ts"
+      }
+    },
+    {
+      "packageName": "@trexis/ui-theme-zifi",
+      "outFileName": "_trexis_ui_theme_zifi.js",
+      "requiredVersion": "",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "",
+      "dev": {
+        "entryPoint": "/Users/nicolassantos/Documents/Work/treXis/trexis-banking-web-mfes/libs/ui/ui-theme-zifi/src/index.ts"
+      }
+    },
+    {
+      "packageName": "@trexis/ui-toast-sdk",
+      "outFileName": "_trexis_ui_toast_sdk.js",
+      "requiredVersion": "",
+      "singleton": true,
+      "strictVersion": false,
+      "version": "",
+      "dev": {
+        "entryPoint": "/Users/nicolassantos/Documents/Work/treXis/trexis-banking-web-mfes/libs/ui/ui-toast-sdk/src/index.ts"
+      }
+    }
+  ],
+  "exposes": [
+    {
+      "key": "./Header",
+      "outFileName": "Header.js",
+      "dev": {
+        "entryPoint": "/Users/nicolassantos/Documents/Work/treXis/trexis-banking-web-mfes/apps/ui-header/src/app/header.component.ts"
+      }
+    }
+  ]
+}

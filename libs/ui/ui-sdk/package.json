@@ -1,0 +1,26 @@
+{
+  "name": "@trexis/ui-sdk",
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.ts -i ./src/styles.css -o ./src/styles.generated.css --minify",
+    "tw:build": "tailwindcss -c tailwind.config.ts -i ./src/styles.css -o ./src/styles.generated.css --minify",
+    "tw:watch": "tailwindcss -c tailwind.config.ts -i ./src/styles.css -o ./src/styles.generated.css --watch --verbose"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "@angular/common": "^19.2.0",
+    "@angular/core": "^19.2.0",
+    "rxjs": "^7.8.0",
+    "primeng": "^19.0.0",
+    "primeicons": "^7.0.0",
+    "@primeng/themes": "^19.0.0"
+  },
+  "dependencies": {
+    "tslib": "^2.5.0"
+  },
+  "sideEffects": false
+}

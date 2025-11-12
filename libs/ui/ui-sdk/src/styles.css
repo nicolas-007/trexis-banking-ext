@@ -1,0 +1,14 @@
+@layer primeng, tailwind-base, tailwind-utilities;
+
+/* Tailwind layers */
+@import './styles/tailwind.entry.css';
+
+/* Token fallbacks and minimal base (no utility classes) */
+@import './styles/txb-globals.css';
+
+/* Icon CSS (PrimeIcons or custom) */
+@import './styles/icons.css';
+
+/* Component-specific styles */
+@import './styles/components/company-pill.css';
+@import './styles/components/tabs.css';

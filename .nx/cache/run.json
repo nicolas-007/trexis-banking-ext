@@ -1,0 +1,21 @@
+{
+  "run": {
+    "command": "nx serve login-security-tenant --port=4209 --no-interactive",
+    "startTime": "2025-11-12T02:24:38.681Z",
+    "endTime": "2025-11-12T02:24:39.144Z",
+    "inner": false
+  },
+  "tasks": [
+    {
+      "taskId": "login-security-tenant:serve",
+      "target": "serve",
+      "projectName": "login-security-tenant",
+      "hash": "5044281037775196083",
+      "startTime": "2025-11-12T02:24:38.702Z",
+      "endTime": "2025-11-12T02:24:39.143Z",
+      "params": "",
+      "cacheStatus": "cache-miss",
+      "status": 1
+    }
+  ]
+}

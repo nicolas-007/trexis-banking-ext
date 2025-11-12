@@ -1,0 +1,7 @@
+<txb-login-security-shell [headerTemplate]="true" [showLogo]="false">
+  <txb-retrieve-username-form
+    [loading]="isSubmitting"
+    [disabled]="isSubmitting"
+    (submitRetrieveUsername)="onRetrieveUsername($event)">
+  </txb-retrieve-username-form>
+</txb-login-security-shell>

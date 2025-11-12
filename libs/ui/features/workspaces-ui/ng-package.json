@@ -1,0 +1,12 @@
+{
+  "$schema": "../../../../node_modules/ng-packagr/ng-package.schema.json",
+  "dest": "../../../../dist/libs/ui/features/workspaces-ui",
+  "lib": {
+    "entryFile": "src/index.ts"
+  },
+  "allowedNonPeerDependencies": [
+    "@trexis/ui-sdk",
+    "@trexis/business-workspace-sdk",
+    "@trexis/domain-workspace-sdk"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../../../libs/ui/ui-toast-sdk/src/lib/tokens.ts", "../../../../libs/ui/ui-toast-sdk/src/lib/config.ts"],
+  "sourcesContent": ["import { InjectionToken } from '@angular/core';\n\nexport interface UiToastMessage {\n  key?: string;\n  severity: 'success' | 'info' | 'warn' | 'error';\n  summary?: string;\n  detail?: string;\n  life?: number;\n  sticky?: boolean;\n  data?: any;\n}\n\nexport interface UiToastService {\n  add(msg: UiToastMessage): void;\n  clear(key?: string): void;\n}\n\nexport const UI_TOAST = new InjectionToken<UiToastService>('UI_TOAST');\n\n\n", "import { EnvironmentProviders, InjectionToken, makeEnvironmentProviders } from '@angular/core';\n\nexport interface TxbToastConfig {\n  key?: string;\n  position?: 'top-left' | 'top-right' | 'top-center' | 'bottom-left' | 'bottom-right' | 'bottom-center';\n  baseZIndex?: number;\n  colors?: {\n    error?: string;\n    success?: string;\n    info?: string;\n    default?: string;\n  };\n}\n\nexport const TXB_TOAST_CONFIG = new InjectionToken<TxbToastConfig>('TXB_TOAST_CONFIG');\n\nexport function provideTxbToast(config?: TxbToastConfig): EnvironmentProviders {\n  return makeEnvironmentProviders([{ provide: TXB_TOAST_CONFIG, useValue: config ?? {} }]);\n}\n\n\n"],
+  "mappings": ";;;AAAA,SAAS,sBAAsB;AAiBxB,IAAM,WAAW,IAAI,eAA+B,UAAU;;;ACjBrE,SAA+B,kBAAAA,iBAAgB,gCAAgC;AAcxE,IAAM,mBAAmB,IAAIA,gBAA+B,kBAAkB;AAE/E,SAAU,gBAAgB,QAAuB;AACrD,SAAO,yBAAyB,CAAC,EAAE,SAAS,kBAAkB,UAAU,UAAU,CAAA,EAAE,CAAE,CAAC;AACzF;",
+  "names": ["InjectionToken"]
+}

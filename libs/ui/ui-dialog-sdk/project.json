@@ -1,0 +1,22 @@
+{
+  "name": "ui-dialog-sdk",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/ui/ui-dialog-sdk/src",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "options": { "project": "libs/ui/ui-dialog-sdk/ng-package.json" },
+      "configurations": {
+        "production": { "tsConfig": "libs/ui/ui-dialog-sdk/tsconfig.lib.prod.json" },
+        "development": { "tsConfig": "libs/ui/ui-dialog-sdk/tsconfig.lib.json" }
+      },
+      "defaultConfiguration": "production"
+    },
+    "lint": { "executor": "@nx/eslint:lint" }
+  }
+}
+
+

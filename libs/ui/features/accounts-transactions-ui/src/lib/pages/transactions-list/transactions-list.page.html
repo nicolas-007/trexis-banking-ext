@@ -1,0 +1,99 @@
+<div class="relative">
+  <txb-search-filter-row
+    [(value)]="query"
+    (filterClick)="openFilters()"
+    (search)="applyFilters(filters)">
+  </txb-search-filter-row>
+
+  <txb-transactions-filters-panel
+    [open]="filtersOpen"
+    [(model)]="filters"
+    (apply)="applyFilters($event); filtersOpen = false"
+    (close)="filtersOpen = false">
+  </txb-transactions-filters-panel>
+</div>
+<br>
+<!-- Loading skeletons mimic transaction cards -->
+<div *ngIf="loading()" class="px-3 sm:px-4 md:px-6 lg:px-8 py-2 space-y-3" aria-busy="true">
+  <ng-container *ngFor="let i of [0,1,2]">
+    <article class="flex items-center gap-3.5 px-3.5 py-3 bg-surface-0 rounded shadow-[0px_2px_9px_0px_rgba(0,0,0,0.15)] w-full">
+      <div class="w-[25px] h-[25px] rounded bg-surface-200 animate-pulse"></div>
+      <div class="flex flex-col gap-2 flex-1">
+        <div class="h-3 w-24 bg-surface-200 rounded animate-pulse"></div>
+        <div class="flex items-start justify-between gap-2 w-full">
+          <div class="flex-1 min-w-0 pr-2">
+            <div class="h-4 w-3/4 bg-surface-200 rounded animate-pulse mb-1"></div>
+            <div class="h-3 w-1/2 bg-surface-200 rounded animate-pulse"></div>
+          </div>
+          <div class="w-[91px] sm:w-[110px] md:w-[120px]">
+            <div class="h-4 w-full bg-surface-200 rounded animate-pulse mb-1"></div>
+            <div class="h-3 w-4/5 bg-surface-200 rounded animate-pulse"></div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </ng-container>
+  <br>
+</div>
+
+<txb-transaction-section-label *ngIf="!loading() && pending && pending.length" label="Pending" [count]="pending.length"></txb-transaction-section-label>
+
+<div class="px-3 sm:px-4 md:px-6 lg:px-8 py-2" *ngIf="!loading() && pending && pending.length">
+  <ng-container *ngFor="let t of pending">
+    <ng-container *ngIf="isCheckTransaction(t); else defaultPending">
+      <txb-transaction-card-check-hold
+        [date]="t.date"
+        [description]="t.description"
+        [amount]="(t.amount | currency:(t.currencyCode || 'USD'):'symbol':'1.2-2') || '$0.00'"
+      ></txb-transaction-card-check-hold>
+    </ng-container>
+    <ng-template #defaultPending>
+      <txb-transaction-card
+        [date]="t.date"
+        [merchantName]="t.description"
+        [amount]="(t.amount | currency:(t.currencyCode || 'USD'):'symbol':'1.2-2') || '$0.00'"
+        [category]="t.category || 'Uncategorized'"
+        [balance]="((t.runningBalance ?? 0) | currency:(t.currencyCode || 'USD'):'symbol':'1.2-2') ?? ''"
+        [transactionType]="iconType(t)"
+        (click)="openDetail(t)"
+        (keydown.enter)="openDetail(t)"
+        (keydown.space)="$event.preventDefault(); openDetail(t)"
+      ></txb-transaction-card>
+    </ng-template>
+    <br>
+  </ng-container>
+</div>
+
+<txb-transaction-section-label *ngIf="!loading()" label="Completed" [showCount]="false"></txb-transaction-section-label>
+
+<ng-container *ngFor="let g of completedGroups">
+  <txb-transaction-month-label [label]="g.label" [totalAmount]="g.total" currencyCode="USD" [sticky]="true" [elevated]="true" [showDivider]="true"></txb-transaction-month-label>
+  <div class="px-3 sm:px-4 md:px-6 lg:px-8 py-2" *ngIf="!loading()">
+    <ng-container *ngFor="let t of g.items">
+      <ng-container *ngIf="isCheckTransaction(t); else defaultCompleted">
+        <txb-transaction-card-check-hold
+          [date]="t.date"
+          [description]="t.description"
+          [amount]="(t.amount | currency:(t.currencyCode || 'USD'):'symbol':'1.2-2') || '$0.00'"
+        ></txb-transaction-card-check-hold>
+      </ng-container>
+      <ng-template #defaultCompleted>
+        <txb-transaction-card
+          [date]="t.date"
+          [merchantName]="t.description"
+          [amount]="(t.amount | currency:(t.currencyCode || 'USD'):'symbol':'1.2-2') || '$0.00'"
+          [category]="t.category || 'Uncategorized'"
+          [balance]="((t.runningBalance ?? 0) | currency:(t.currencyCode || 'USD'):'symbol':'1.2-2') ?? ''"
+          [transactionType]="iconType(t)"
+          (click)="openDetail(t)"
+          (keydown.enter)="openDetail(t)"
+          (keydown.space)="$event.preventDefault(); openDetail(t)"
+        ></txb-transaction-card>
+      </ng-template>
+      <br>
+    </ng-container>
+  </div>
+</ng-container>
+
+
+<!-- Overlay dialog is opened imperatively via TXB_DIALOG_OPEN -->

@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../../../apps/payments/src/app/remote-entry/entry.routes.ts"],
+  "sourcesContent": ["import { Routes } from '@angular/router';\nimport {\n    TxbPaymentsShellPageComponent,\n    TxbMoveMoneyPageComponent,\n    TxbExternalAccountsPageComponent,\n    TxbScheduledPaymentsPageComponent\n} from \"@trexis/ui-features-payments-ui\";\n\nexport const routes: Routes = [\n    {\n        path: '',\n        component: TxbPaymentsShellPageComponent,\n        children: [\n            { path: '', redirectTo: 'move-money', pathMatch: 'full' },\n            { path: 'move-money', component: TxbMoveMoneyPageComponent, pathMatch: 'full', title: 'Move Money', data: { backNavigationRoute: 'accounts' } },\n            { path: 'external-accounts', component: TxbExternalAccountsPageComponent, title: 'External Accounts', data: { backNavigationRoute: 'accounts' } },\n            { path: 'scheduled', component: TxbScheduledPaymentsPageComponent, title: 'Scheduled Transactions', data: { backNavigationRoute: 'accounts' } }\n        ]\n    }\n];\n"],
+  "mappings": ";;;AACA,SACI,+BACA,2BACA,kCACA,yCACG;AAEA,IAAM,SAAiB;EAC1B;IACI,MAAM;IACN,WAAW;IACX,UAAU;MACN,EAAE,MAAM,IAAI,YAAY,cAAc,WAAW,OAAM;MACvD,EAAE,MAAM,cAAc,WAAW,2BAA2B,WAAW,QAAQ,OAAO,cAAc,MAAM,EAAE,qBAAqB,WAAU,EAAE;MAC7I,EAAE,MAAM,qBAAqB,WAAW,kCAAkC,OAAO,qBAAqB,MAAM,EAAE,qBAAqB,WAAU,EAAE;MAC/I,EAAE,MAAM,aAAa,WAAW,mCAAmC,OAAO,0BAA0B,MAAM,EAAE,qBAAqB,WAAU,EAAE;;;;",
+  "names": []
+}

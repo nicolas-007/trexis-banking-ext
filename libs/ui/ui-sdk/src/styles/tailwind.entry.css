@@ -1,0 +1,17 @@
+@tailwind base;
+/* @tailwind components; */
+@tailwind utilities;
+
+@layer base {
+  /* *,::before,::after,::backdrop,::file-selector-button {
+    border-color: var(--ds-gray-200, currentColor);
+  }
+  body {
+    background: var(--ds-app-background, #F5F5F5);
+    color: var(--ds-text-primary, #111827);
+    font-family: var(--ds-font-family, system-ui, sans-serif);
+  } */
+}
+
+
+

@@ -1,0 +1,7 @@
+<txb-login-security-shell [headerTemplate]="true" [showLogo]="false">
+  <txb-enter-mfa-code-form
+    [loading]="isSubmitting"
+    [disabled]="isSubmitting"
+    (submitMfaCode)="onEnterMfaCode($event)">
+  </txb-enter-mfa-code-form>
+</txb-login-security-shell>

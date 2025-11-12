@@ -1,0 +1,46 @@
+# syntax=docker/dockerfile:1
+
+# Stage 1: Build remote app
+FROM node:22.19.0-alpine AS build
+WORKDIR /app
+COPY package.json package-lock.json ./
+# Configure npm registry (overridable at build-time)
+ARG NPM_REGISTRY=https://registry.npmjs.org/
+ARG TREXIS_REGISTRY=https://registry.npmjs.org/
+RUN npm config set registry "$NPM_REGISTRY" \
+ && npm config set '@trexis:registry' "$TREXIS_REGISTRY" \
+ && npm i -g npm@10.8.2 \
+ && npm config set progress false \
+ && npm config set fund false \
+ && npm config set audit false \
+ && npm config set fetch-retry-maxtimeout 60000 \
+ && npm install --no-audit --no-fund --legacy-peer-deps
+COPY . .
+ARG REMOTE_APP_NAME=payments
+# Avoid Nx daemon in containers to prevent IPC issues
+ENV NX_DAEMON=false
+# Ensure local binaries are on PATH and invoke Nx directly
+ENV PATH=/app/node_modules/.bin:$PATH
+RUN node ./node_modules/nx/bin/nx.js build ${REMOTE_APP_NAME} --configuration=production
+
+# Stage 2: Runtime server
+FROM node:22.19.0-alpine AS runtime
+WORKDIR /srv
+
+ARG REMOTE_APP_NAME=payments
+ARG BASE_PATH=/remotes/payments
+ARG PORT=3000
+
+COPY --from=build /app/dist/apps/${REMOTE_APP_NAME} ./dist/apps/remote
+COPY tools/docker/remote-server.js ./server.js
+
+RUN npm init -y && npm i express
+
+ENV PORT=${PORT} \
+    DIST_DIR=/srv/dist/apps/remote \
+    BASE_PATH=${BASE_PATH}
+
+EXPOSE ${PORT}
+CMD ["node", "server.js"]
+
+

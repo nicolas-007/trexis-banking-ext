@@ -1,0 +1,26 @@
+<div class="flex-col items-start gap-5 p-4 max-w-full">
+  <!-- Skeleton for Account Services & Tools -->
+  <div *ngIf="loading" class="w-full rounded shadow-[0px_2px_9px_0px_rgba(0,0,0,0.15)] overflow-hidden bg-surface-0">
+    <div class="px-4 py-4 flex items-center justify-between">
+      <div class="h-5 w-64 bg-surface-200 rounded animate-pulse"></div>
+      <div class="h-5 w-6 bg-surface-200 rounded animate-pulse"></div>
+    </div>
+    <div class="h-px bg-gray-200 mx-3.5"></div>
+    <div class="px-4 py-4 flex items-center justify-between">
+      <div class="h-5 w-52 bg-surface-200 rounded animate-pulse"></div>
+      <div class="h-5 w-6 bg-surface-200 rounded animate-pulse"></div>
+    </div>
+  </div>
+
+  <txb-manage-cards-tools *ngIf="!loading && hasSingleCard"
+    [card]="singleCardData"
+    [cardMenuItems]="[]"
+    (cardMenuClick)="onCardMenuClick($event)">
+  </txb-manage-cards-tools>
+
+  <txb-menu-list *ngIf="!loading"
+    [title]="'Account Services & Tools'"
+    [items]="menuItems"
+    (itemClick)="onAccountMenuItemClicked($event)">
+  </txb-menu-list>
+</div>

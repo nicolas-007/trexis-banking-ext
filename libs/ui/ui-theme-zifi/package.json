@@ -1,0 +1,17 @@
+{
+  "name": "@trexis/ui-theme-zifi",
+  "version": "0.0.0",
+  "description": "Zifi tenant theme assets and CSS token defaults for @trexis/ui-sdk.",
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "@angular/common": "^19.2.0",
+    "@angular/core": "^19.2.0",
+    "rxjs": "^7.8.0"
+  },
+  "sideEffects": false,
+  "dependencies": {
+    "tslib": "^2.5.0"
+  }
+}

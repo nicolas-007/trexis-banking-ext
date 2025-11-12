@@ -1,0 +1,9 @@
+  <txb-context-switcher
+    [options]="options()"
+    [selectedId]="selectedId()"
+    [headerTitle]="currentTitle()"
+    [headerSubline]="currentSubline()"
+    [loading]="loading()"
+    (selectedChange)="onSelect($event)"
+    (configure)="onConfigure()"
+  />

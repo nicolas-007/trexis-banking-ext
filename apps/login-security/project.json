@@ -1,0 +1,135 @@
+{
+  "name": "login-security",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "app",
+  "sourceRoot": "apps/login-security/src",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@angular-architects/native-federation:build",
+      "options": {
+        "polyfills": []
+      },
+      "configurations": {
+        "production": {
+          "target": "login-security:esbuild:production"
+        },
+        "development": {
+          "target": "login-security:esbuild:development",
+          "dev": true
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "executor": "@angular-architects/native-federation:build",
+      "options": {
+        "target": "login-security:serve-original:development",
+        "rebuildDelay": 0,
+        "dev": true
+      }
+    },
+    "extract-i18n": {
+      "executor": "@angular-devkit/build-angular:extract-i18n",
+      "options": {
+        "buildTarget": "login-security:build"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": [
+        "{workspaceRoot}/coverage/{projectRoot}"
+      ],
+      "options": {
+        "jestConfig": "apps/login-security/jest.config.ts"
+      }
+    },
+    "serve-static": {
+      "executor": "@nx/web:file-server",
+      "options": {
+        "buildTarget": "login-security:build",
+        "port": 4200,
+        "staticFilePath": "dist/apps/login-security/browser",
+        "spa": true
+      }
+    },
+    "esbuild": {
+      "executor": "@angular-devkit/build-angular:application",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "outputPath": "dist/apps/login-security",
+        "index": "apps/login-security/src/index.html",
+        "browser": "apps/login-security/src/main.ts",
+        "polyfills": [
+          "zone.js",
+          "es-module-shims"
+        ],
+        "tsConfig": "apps/login-security/tsconfig.app.json",
+        "inlineStyleLanguage": "scss",
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "apps/login-security/public"
+          },
+          { "glob": "**/*", "input": "libs/ui/ui-theme-trexis/src/assets", "output": "assets/trexis" },
+          { "glob": "**/*", "input": "libs/ui/ui-theme-zifi/src/assets", "output": "assets/zifi" }
+        ],
+        "styles": [
+          "apps/login-security/src/styles.scss"
+        ],
+        "scripts": []
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "500kb",
+              "maximumError": "1mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "80kb",
+              "maximumError": "100kb"
+            },
+            {
+              "type": "bundle",
+              "name": "styles",
+              "maximumWarning": "150kb",
+              "maximumError": "250kb"
+            }
+          ],
+          "outputHashing": "all",
+          "sourceMap": { "scripts": true, "styles": true, "vendor": true }
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": { "scripts": true, "styles": true, "vendor": true }
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve-original": {
+      "executor": "@angular-devkit/build-angular:dev-server",
+      "configurations": {
+        "production": {
+          "buildTarget": "login-security:esbuild:production"
+        },
+        "development": {
+          "buildTarget": "login-security:esbuild:development"
+        }
+      },
+      "defaultConfiguration": "development",
+      "options": {
+        "port": 4209
+      }
+    }
+  }
+}

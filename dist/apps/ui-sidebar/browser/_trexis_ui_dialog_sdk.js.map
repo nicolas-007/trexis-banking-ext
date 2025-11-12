@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../../../libs/ui/ui-dialog-sdk/src/lib/tokens.ts"],
+  "sourcesContent": ["import { InjectionToken, Provider, TemplateRef, Type } from '@angular/core';\nimport { Observable } from 'rxjs';\n\nexport interface UiDialogOpenOptions {\n  content: Type<any>;\n  headerComponent?: Type<any>;\n  headerTemplate?: TemplateRef<any>;\n  providers?: Provider[];\n  modal?: boolean;\n  dismissableMask?: boolean;\n  closable?: boolean;\n  showHeader?: boolean;\n  appendTo?: 'body' | string | HTMLElement;\n  baseZIndex?: number;\n  styleClass?: string | string[];\n  contentStyle?: Record<string, string | number>;\n  data?: Record<string, any>;\n}\n\nexport interface UiDialogRef<T = any> {\n  close(result?: T): void;\n  onClose: Observable<T | undefined>;\n}\n\nexport interface UiDialogService {\n  open<T = any>(opts: UiDialogOpenOptions): UiDialogRef<T>;\n}\n\nexport const UI_DIALOG = new InjectionToken<UiDialogService>('UI_DIALOG');\nexport const UI_DIALOG_REF = new InjectionToken<UiDialogRef>('UI_DIALOG_REF');\nexport const UI_DIALOG_CONFIG = new InjectionToken<any>('UI_DIALOG_CONFIG');\n\n\n"],
+  "mappings": ";;;AAAA,SAAS,sBAAmD;AA4BrD,IAAM,YAAY,IAAI,eAAgC,WAAW;AACjE,IAAM,gBAAgB,IAAI,eAA4B,eAAe;AACrE,IAAM,mBAAmB,IAAI,eAAoB,kBAAkB;",
+  "names": []
+}

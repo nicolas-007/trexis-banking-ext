@@ -1,0 +1,154 @@
+{
+  "name": "user-profile",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "app",
+  "sourceRoot": "apps/user-profile/src",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@angular-architects/native-federation:build",
+      "options": {
+        "polyfills": []
+      },
+      "configurations": {
+        "production": {
+          "target": "user-profile:esbuild:production"
+        },
+        "development": {
+          "target": "user-profile:esbuild:development",
+          "dev": true
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "executor": "@angular-architects/native-federation:build",
+      "options": {
+        "target": "user-profile:serve-original:development",
+        "rebuildDelay": 0,
+        "dev": true
+      },
+      "configurations": {
+        "zifi": {
+          "target": "user-profile:serve-original:zifi",
+          "dev": true
+        }
+      }
+    },
+    "extract-i18n": {
+      "executor": "@angular-devkit/build-angular:extract-i18n",
+      "options": {
+        "buildTarget": "user-profile:build"
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": [
+        "{workspaceRoot}/coverage/{projectRoot}"
+      ],
+      "options": {
+        "jestConfig": "apps/user-profile/jest.config.ts"
+      }
+    },
+    "serve-static": {
+      "executor": "@nx/web:file-server",
+      "options": {
+        "buildTarget": "user-profile:build",
+        "port": 4205,
+        "staticFilePath": "dist/apps/user-profile/browser",
+        "spa": true
+      }
+    },
+    "esbuild": {
+      "executor": "@angular-devkit/build-angular:application",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "outputPath": "dist/apps/user-profile",
+        "index": "apps/user-profile/src/index.html",
+        "browser": "apps/user-profile/src/main.ts",
+        "polyfills": [
+          "zone.js",
+          "es-module-shims"
+        ],
+        "tsConfig": "apps/user-profile/tsconfig.app.json",
+        "inlineStyleLanguage": "scss",
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "apps/user-profile/public"
+          }
+        ],
+        "styles": [
+          "apps/user-profile/src/styles.scss"
+        ],
+        "scripts": []
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "500kb",
+              "maximumError": "1mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "80kb",
+              "maximumError": "100kb"
+            },
+            {
+              "type": "bundle",
+              "name": "styles",
+              "maximumWarning": "150kb",
+              "maximumError": "250kb"
+            }
+          ],
+          "outputHashing": "all",
+          "sourceMap": { "scripts": true, "styles": true, "vendor": true }
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": { "scripts": true, "styles": true, "vendor": true },
+          "tsConfig": "apps/user-profile/tsconfig.app.json"
+        },
+        "zifi": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": { "scripts": true, "styles": true, "vendor": true },
+          "fileReplacements": [
+            {
+              "replace": "apps/user-profile/src/ui-alias.ts",
+              "with": "apps/user-profile/src/ui-alias.zifi.ts"
+            }
+          ]
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve-original": {
+      "executor": "@angular-devkit/build-angular:dev-server",
+      "configurations": {
+        "production": {
+          "buildTarget": "user-profile:esbuild:production"
+        },
+        "development": {
+          "buildTarget": "user-profile:esbuild:development"
+        },
+        "zifi": {
+          "buildTarget": "user-profile:esbuild:zifi"
+        }
+      },
+      "defaultConfiguration": "development",
+      "options": {
+        "port": 4205
+      }
+    }
+  }
+}

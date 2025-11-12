@@ -1,0 +1,9 @@
+{
+  "name": "login-security-tenant-e2e",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/login-security-tenant-e2e/src",
+  "implicitDependencies": ["login-security-tenant"],
+  "// targets": "to see all targets run: nx show project login-security-tenant-e2e --web",
+  "targets": {}
+}
