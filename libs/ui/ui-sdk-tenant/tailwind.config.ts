@@ -1,8 +1,8 @@
 import type { Config } from 'tailwindcss';
-import preset from '@trexis/tailwind-preset';
+import { trexisTailwindPreset } from '@trexis/tailwind-preset';
 
 export default {
-  presets: [preset],
+  presets: [trexisTailwindPreset],
   content: [
     './src/**/*.{html,ts}',
     '../../**/*.component.{html,ts}',

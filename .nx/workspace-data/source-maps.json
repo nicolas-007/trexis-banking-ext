@@ -3742,6 +3742,10 @@
       "apps/login-security-tenant/project.json",
       "nx/core/project-json"
     ],
+    "targets.esbuild.outputs": [
+      "apps/login-security-tenant/project.json",
+      "nx/core/project-json"
+    ],
     "targets.esbuild.options": [
       "apps/login-security-tenant/project.json",
       "nx/core/project-json"
@@ -3754,7 +3758,39 @@
       "apps/login-security-tenant/project.json",
       "nx/core/project-json"
     ],
+    "targets.esbuild.options.outputPath": [
+      "apps/login-security-tenant/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.esbuild.options.index": [
+      "apps/login-security-tenant/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.esbuild.options.browser": [
+      "apps/login-security-tenant/project.json",
+      "nx/core/project-json"
+    ],
     "targets.esbuild.options.polyfills": [
+      "apps/login-security-tenant/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.esbuild.options.tsConfig": [
+      "apps/login-security-tenant/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.esbuild.options.inlineStyleLanguage": [
+      "apps/login-security-tenant/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.esbuild.options.assets": [
+      "apps/login-security-tenant/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.esbuild.options.styles": [
+      "apps/login-security-tenant/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.esbuild.options.scripts": [
       "apps/login-security-tenant/project.json",
       "nx/core/project-json"
     ],
@@ -3762,7 +3798,15 @@
       "apps/login-security-tenant/project.json",
       "nx/core/project-json"
     ],
-    "targets.esbuild.configurations.production.target": [
+    "targets.esbuild.configurations.production.budgets": [
+      "apps/login-security-tenant/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.esbuild.configurations.production.outputHashing": [
+      "apps/login-security-tenant/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.esbuild.configurations.production.sourceMap": [
       "apps/login-security-tenant/project.json",
       "nx/core/project-json"
     ],
@@ -3770,11 +3814,15 @@
       "apps/login-security-tenant/project.json",
       "nx/core/project-json"
     ],
-    "targets.esbuild.configurations.development.target": [
+    "targets.esbuild.configurations.development.optimization": [
       "apps/login-security-tenant/project.json",
       "nx/core/project-json"
     ],
-    "targets.esbuild.configurations.development.dev": [
+    "targets.esbuild.configurations.development.extractLicenses": [
+      "apps/login-security-tenant/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.esbuild.configurations.development.sourceMap": [
       "apps/login-security-tenant/project.json",
       "nx/core/project-json"
     ],
@@ -3786,23 +3834,35 @@
       "apps/login-security-tenant/project.json",
       "nx/core/project-json"
     ],
+    "targets.serve-original.configurations": [
+      "apps/login-security-tenant/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve-original.defaultConfiguration": [
+      "apps/login-security-tenant/project.json",
+      "nx/core/project-json"
+    ],
     "targets.serve-original.options": [
       "apps/login-security-tenant/project.json",
       "nx/core/project-json"
     ],
-    "targets.serve-original.options.target": [
-      "apps/login-security-tenant/project.json",
-      "nx/core/project-json"
-    ],
-    "targets.serve-original.options.rebuildDelay": [
-      "apps/login-security-tenant/project.json",
-      "nx/core/project-json"
-    ],
-    "targets.serve-original.options.dev": [
-      "apps/login-security-tenant/project.json",
-      "nx/core/project-json"
-    ],
     "targets.serve-original.options.port": [
+      "apps/login-security-tenant/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve-original.configurations.production": [
+      "apps/login-security-tenant/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve-original.configurations.production.buildTarget": [
+      "apps/login-security-tenant/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve-original.configurations.development": [
+      "apps/login-security-tenant/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.serve-original.configurations.development.buildTarget": [
       "apps/login-security-tenant/project.json",
       "nx/core/project-json"
     ],
@@ -9381,6 +9441,76 @@
     "targets.test.parallelism": [
       "nx.json",
       "nx/target-defaults"
+    ]
+  },
+  ".angular/cache/19.2.19/login-security-tenant/vite/deps": {
+    "root": [
+      "eslint.config.mjs",
+      "@nx/eslint/plugin"
+    ],
+    "targets": [
+      "eslint.config.mjs",
+      "@nx/eslint/plugin"
+    ],
+    "targets.lint": [
+      "eslint.config.mjs",
+      "@nx/eslint/plugin"
+    ],
+    "targets.lint.cache": [
+      "eslint.config.mjs",
+      "@nx/eslint/plugin"
+    ],
+    "targets.lint.options": [
+      "eslint.config.mjs",
+      "@nx/eslint/plugin"
+    ],
+    "targets.lint.inputs": [
+      "eslint.config.mjs",
+      "@nx/eslint/plugin"
+    ],
+    "targets.lint.outputs": [
+      "eslint.config.mjs",
+      "@nx/eslint/plugin"
+    ],
+    "targets.lint.metadata": [
+      "eslint.config.mjs",
+      "@nx/eslint/plugin"
+    ],
+    "targets.lint.executor": [
+      "eslint.config.mjs",
+      "@nx/eslint/plugin"
+    ],
+    "targets.lint.options.cwd": [
+      "eslint.config.mjs",
+      "@nx/eslint/plugin"
+    ],
+    "targets.lint.options.command": [
+      "eslint.config.mjs",
+      "@nx/eslint/plugin"
+    ],
+    "targets.lint.metadata.technologies": [
+      "eslint.config.mjs",
+      "@nx/eslint/plugin"
+    ],
+    "targets.lint.metadata.technologies.0": [
+      "eslint.config.mjs",
+      "@nx/eslint/plugin"
+    ],
+    "targets.lint.metadata.description": [
+      "eslint.config.mjs",
+      "@nx/eslint/plugin"
+    ],
+    "targets.lint.metadata.help": [
+      "eslint.config.mjs",
+      "@nx/eslint/plugin"
+    ],
+    "targets.lint.metadata.help.command": [
+      "eslint.config.mjs",
+      "@nx/eslint/plugin"
+    ],
+    "targets.lint.metadata.help.example": [
+      "eslint.config.mjs",
+      "@nx/eslint/plugin"
     ]
   },
   ".": {

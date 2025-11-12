@@ -59,29 +59,76 @@
     },
     "esbuild": {
       "executor": "@angular-devkit/build-angular:application",
+      "outputs": [
+        "{options.outputPath}"
+      ],
       "options": {
+        "outputPath": "dist/apps/login-security-tenant",
+        "index": "apps/login-security-tenant/src/index.html",
+        "browser": "apps/login-security-tenant/src/main.ts",
         "polyfills": [
+          "zone.js",
           "es-module-shims"
-        ]
+        ],
+        "tsConfig": "apps/login-security-tenant/tsconfig.app.json",
+        "inlineStyleLanguage": "scss",
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "apps/login-security-tenant/public"
+          },
+          { "glob": "**/*", "input": "libs/ui/ui-theme-trexis/src/assets", "output": "assets/trexis" },
+          { "glob": "**/*", "input": "libs/ui/ui-theme-zifi/src/assets", "output": "assets/zifi" }
+        ],
+        "styles": [
+          "apps/login-security-tenant/src/styles.scss"
+        ],
+        "scripts": []
       },
       "configurations": {
         "production": {
-          "target": "login-security-tenant:esbuild:production"
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "500kb",
+              "maximumError": "1mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "80kb",
+              "maximumError": "100kb"
+            },
+            {
+              "type": "bundle",
+              "name": "styles",
+              "maximumWarning": "150kb",
+              "maximumError": "250kb"
+            }
+          ],
+          "outputHashing": "all",
+          "sourceMap": { "scripts": true, "styles": true, "vendor": true }
         },
         "development": {
-          "target": "login-security-tenant:esbuild:development",
-          "dev": true
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": { "scripts": true, "styles": true, "vendor": true }
         }
       },
       "defaultConfiguration": "production"
     },
     "serve-original": {
-      "executor": "@angular-architects/native-federation:build",
+      "executor": "@angular-devkit/build-angular:dev-server",
+      "configurations": {
+        "production": {
+          "buildTarget": "login-security-tenant:esbuild:production"
+        },
+        "development": {
+          "buildTarget": "login-security-tenant:esbuild:development"
+        }
+      },
+      "defaultConfiguration": "development",
       "options": {
-        "target": "login-security-tenant:serve-original:development",
-        "rebuildDelay": 0,
-        "dev": true,
-        "port": 4208
+        "port": 4209
       }
     }
   }
